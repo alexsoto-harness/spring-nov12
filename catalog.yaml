@@ -1,0 +1,58 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+projectIdentifier: soto_sandbox
+project_name: soto_sandbox
+orgIdentifier: sandbox
+org_name: Sandbox
+metadata:
+  name: spring-nov12
+  description: Demo test
+  usesGoldenPipeline: "true"
+  hasRunbook: "true"
+  specOwnerExists: "true"
+  supportedImage: 18
+  additionalInfo:
+    tfc_current_state: Synced
+    tfc_policy_check: Passed
+    criticalCount: "1"
+    criticalCVEs: CVE-2025-24813
+    highCount: "3"
+    highCVEs: CVE-2024-50379, CVE-2024-56337, CVE-2025-22235
+    CVE-2025-24813: "1"
+    argoSync: Synced
+    argoHealth: Healthy
+  links:
+    - url: http://104.154.141.136/
+      title: Service Endpoint
+      icon: kubernetes
+    - url: https://argo.sotocodes.com/applications/argocd/fraud-detection
+      title: Sync with ArgoCD
+      icon: argo
+    - url: https://portal.cloud.hashicorp.com/sign-in
+      title: Check Terraform Drift
+      icon: terraform 
+  tags:
+    - soto
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: alexsoto-harness/spring-nov12
+    snyk.io/org-id: b4c68fa5-d1b2-451f-a162-ea2ed840727f
+    snyk.io/target-id: alexsoto-harness/spring-nov12
+    wiz.io/project-id: alexsoto-harness/spring-nov12
+    sonarqube.org/project-key: alexsoto-harness_spring-nov12
+    backstage.io/kubernetes-label-selector: 'app=spring-nov12'
+    backstage.io/source-location: url:https://github.com/alexsoto-harness/spring-nov12/tree/main/
+spec:
+  type: service
+  owner: user:account/alejandro.soto@harness.io
+  lifecycle: sandbox
+#  dependsOn:
+#    - component:default/replace-this
+#  system: poc-system
+relations:
+  - type: ownedBy
+    targetRef: group:account/alejandro.soto@harness.io
+    target:
+      kind: user
+      namespace: account
+      name: alejandro.soto@harness.io

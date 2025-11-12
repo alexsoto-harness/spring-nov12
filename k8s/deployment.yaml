@@ -1,0 +1,22 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-nov12
+  labels:
+    app: spring-nov12
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: spring-nov12
+  template:
+    metadata:
+      labels:
+        app: spring-nov12
+    spec:
+      containers:
+        - name: spring-nov12
+          image: docker.io/alexsotoharness/spring-nov12:latest
+          ports:
+            - containerPort: 8080
